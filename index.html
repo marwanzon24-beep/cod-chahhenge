@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🔥 COD Challenge</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(120deg,#000,#1a1a1a);
+    color: white;
+    text-align: center;
+    direction: rtl;
+}
+
+.container{
+    margin-top: 40px;
+}
+
+.card{
+    background:#111;
+    padding:20px;
+    width:320px;
+    margin:auto;
+    border-radius:15px;
+    box-shadow:0 0 20px gold;
+}
+
+input,select{
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    padding:10px 20px;
+    background:gold;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+table{
+    margin:auto;
+    margin-top:30px;
+    border-collapse:collapse;
+    width:90%;
+    background:#111;
+}
+
+td,th{
+    border:1px solid white;
+    padding:12px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🔥 تحدي أقوى لاعبين Call of Duty 🔥</h1>
+
+<div class="container">
+<div class="card">
+
+<h3>🔐 تسجيل الدخول</h3>
+
+<select id="name">
+    <option value="">اختر اسمك</option>
+    <option value="marwan">مروان</option>
+    <option value="aya">ايا</option>
+    <option value="habiba">حبيبة</option>
+    <option value="yassin">ياسين</option>
+</select>
+
+<input type="password" id="pass" placeholder="الباسورد">
+
+<button onclick="login()">دخول</button>
+
+<p id="msg"></p>
+
+</div>
+</div>
+
+<div id="game" class="hidden">
+
+<h2 id="welcome"></h2>
+
+<table>
+<tr>
+<th>اللاعب</th>
+<th>الليفل</th>
+<th>النقاط</th>
+<th>إضافة</th>
+</tr>
+
+<tr>
+<td>مروان</td>
+<td>78</td>
+<td id="p1">0</td>
+<td><button onclick="add('p1','marwan')">+1</button></td>
+</tr>
+
+<tr>
+<td>ايا</td>
+<td>89</td>
+<td id="p2">0</td>
+<td><button onclick="add('p2','aya')">+1</button></td>
+</tr>
+
+<tr>
+<td>حبيبة</td>
+<td>90</td>
+<td id="p3">0</td>
+<td><button onclick="add('p3','habiba')">+1</button></td>
+</tr>
+
+<tr>
+<td>ياسين</td>
+<td>120</td>
+<td id="p4">0</td>
+<td><button onclick="add('p4','yassin')">+1</button></td>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+let users = {
+    marwan:{pass:"2410", name:"مروان"},
+    aya:{pass:"2201", name:"ايا"},
+    habiba:{pass:"55410", name:"حبيبة"},
+    yassin:{pass:"55044", name:"ياسين"}
+};
+
+let currentUser = "";
+
+function login(){
+    let name = document.getElementById("name").value;
+    let pass = document.getElementById("pass").value;
+
+    if(users[name] && users[name].pass === pass){
+        currentUser = name;
+        document.querySelector(".container").style.display="none";
+        document.getElementById("game").classList.remove("hidden");
+
+        document.getElementById("welcome").innerText =
+        "🔥 أهلاً " + users[name].name;
+    } else {
+        document.getElementById("msg").innerText = "❌ اسم أو باسورد غلط";
+    }
+}
+
+function add(id, owner){
+    if(currentUser !== owner){
+        alert("❌ مش مسموح لك تزود لحد تاني");
+        return;
+    }
+
+    let el = document.getElementById(id);
+    el.innerText = parseInt(el.innerText) + 1;
+}
+
+</script>
+
+</body>
+</html>
